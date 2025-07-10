@@ -5,6 +5,11 @@ module.exports = {
       dest: 'dist/ol-layerswitcher.js',
       format: 'umd',
       moduleName: 'LayerSwitcher'
+    },
+    {
+      dest: 'dist/ol-layerswitcher.mjs',
+      format: 'es',
+      moduleName: 'LayerSwitcher'
     }
   ],
   plugins: [
