@@ -3,6 +3,7 @@
     "declaration": true,
     "declarationDir": "./dist",
     "allowJs": true,
+    "skipLibCheck": true,
     "baseUrl": "./",
     "outDir": "./tmp",
     "target": "es6",
