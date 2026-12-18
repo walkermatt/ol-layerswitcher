@@ -113,4 +113,21 @@ describe('ol.control.LayerSwitcher extraLabel', function () {
     expect(extraLabelContainer('Foo').firstChild).to.be(layerExtra);
     expect(layerExtra.value).to.be('25');
   });
+
+  it('does not apply the checkbox or button styles to its content', function () {
+    var button = document.createElement('button');
+    groupExtra.appendChild(button);
+    var switcher = new ol.control.LayerSwitcher();
+    map.addControl(switcher);
+    switcher.showPanel();
+    var checkbox = getElmByTitle(switcher.element, 'Foo');
+    expect(getComputedStyle(checkbox).position).to.be('absolute');
+    expect(getComputedStyle(layerExtra).position).to.be('static');
+    expect(layerExtra.getBoundingClientRect().width).to.be.greaterThan(
+      checkbox.getBoundingClientRect().width
+    );
+    expect(getComputedStyle(button).display).not.to.be('none');
+    expect(getComputedStyle(button).position).to.be('static');
+    map.removeControl(switcher);
+  });
 });
