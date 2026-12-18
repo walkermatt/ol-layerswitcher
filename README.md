@@ -53,6 +53,9 @@ The examples demonstrate usage and can be viewed online thanks to [raw.githack.c
 
   - Demonstrates creating two independent maps each with a layer switcher control.
 
+- [Extra label](http://raw.githack.com/walkermatt/ol-layerswitcher/master/examples/extra-label.html)
+  - Shows setting the `extraLabel` property of a layer or group to display an arbitrary DOM element, such as an opacity slider or legend, below its title. The element is hidden while the layer is not visible.
+
 - To use the layer switcher with the [`ol` package](https://www.npmjs.com/package/ol) and a module bundler such as Browserify, Parcel, Webpack, TypeScript etc. see [ol-layerswitcher-examples](https://github.com/walkermatt/ol-layerswitcher-examples).
 
 The source for all examples can be found in [examples](examples).
@@ -189,6 +192,7 @@ See [BaseLayerOptions](#baselayeroptions) and [GroupLayerOptions](#grouplayeropt
 - [GroupSelectStyle](#groupselectstyle-1)
 - [BaseLayerOptions](#baselayeroptions)
   - [title](#title)
+  - [extraLabel](#extralabel)
   - [type](#type)
 - [GroupLayerOptions](#grouplayeroptions)
   - [combine](#combine)
@@ -451,6 +455,17 @@ used by the LayerSwitcher
 Title of the layer displayed in the LayerSwitcher panel
 
 Type: [string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)
+
+#### extraLabel
+
+Optional DOM element displayed below the layer or group title in the
+LayerSwitcher panel, for example a legend or an opacity slider. The same
+element is reused each time the panel is rendered so its state (such as a
+slider value) is preserved. It is wrapped in a `div` with the class
+`layer-switcher-extra-label` which is hidden while the layer is not
+visible.
+
+Type: [HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)
 
 #### type
 

@@ -114,6 +114,18 @@
   margin-top: 1px;
 }
 
+.layer-switcher .layer-switcher-extra-label {
+  padding-left: 2.7em;
+  padding-right: 1.2em;
+}
+
+li.layer-switcher-base-group > .layer-switcher-extra-label,
+.layer-switcher.layer-switcher-group-select-style-none
+  li.group
+  > .layer-switcher-extra-label {
+  padding-left: 1.2em;
+}
+
 .layer-switcher label.disabled {
   opacity: 0.4;
 }
