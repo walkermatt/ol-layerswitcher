@@ -137,6 +137,14 @@ export default class LayerSwitcher extends Control {
      */
     protected static setVisible_(map: OlMap, lyr: BaseLayer, visible: boolean, groupSelectStyle: GroupSelectStyle): void;
     /**
+     * Append the `extraLabel` element of a layer or group (if set) to its list
+     * item, wrapped in a `div` that is hidden while the layer is not visible.
+     * @param lyr Layer or group whose `extraLabel` will be rendered.
+     * @param li List item representing the layer or group.
+     * @protected
+     */
+    protected static renderExtraLabel_(lyr: BaseLayer, li: HTMLElement): void;
+    /**
      * Render all layers that are children of a group.
      * @param map The map instance.
      * @param lyr Layer to be rendered (should have a title property).
@@ -274,6 +282,15 @@ interface BaseLayerOptions extends OlLayerBaseOptions {
      * Title of the layer displayed in the LayerSwitcher panel
      */
     title?: string;
+    /**
+     * Optional DOM element displayed below the layer or group title in the
+     * LayerSwitcher panel, for example a legend or an opacity slider. The same
+     * element is reused each time the panel is rendered so its state (such as a
+     * slider value) is preserved. It is wrapped in a `div` with the class
+     * `layer-switcher-extra-label` which is hidden while the layer is not
+     * visible.
+     */
+    extraLabel?: HTMLElement;
     /**
      * Type of the layer, a layer of `type: 'base'` is treated as a base map
      * layer by the LayerSwitcher and is displayed with a radio button

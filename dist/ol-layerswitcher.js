@@ -402,6 +402,26 @@ class LayerSwitcher extends Control {
         }
     }
     /**
+     * Append the `extraLabel` element of a layer or group (if set) to its list
+     * item, wrapped in a `div` that is hidden while the layer is not visible.
+     * @param lyr Layer or group whose `extraLabel` will be rendered.
+     * @param li List item representing the layer or group.
+     * @protected
+     */
+    static renderExtraLabel_(lyr, li) {
+        const extraLabel = lyr.get('extraLabel');
+        if (!extraLabel) {
+            return;
+        }
+        const container = document.createElement('div');
+        container.className = CSS_PREFIX + 'extra-label';
+        if (!lyr.getVisible()) {
+            container.style.display = 'none';
+        }
+        container.appendChild(extraLabel);
+        li.appendChild(container);
+    }
+    /**
      * Render all layers that are children of a group.
      * @param map The map instance.
      * @param lyr Layer to be rendered (should have a title property).
@@ -448,6 +468,7 @@ class LayerSwitcher extends Control {
             }
             label.innerHTML = lyrTitle;
             li.appendChild(label);
+            LayerSwitcher.renderExtraLabel_(lyr, li);
             const ul = document.createElement('ul');
             li.appendChild(ul);
             LayerSwitcher.renderLayers_(map, lyr, ul, options, render);
@@ -483,6 +504,7 @@ class LayerSwitcher extends Control {
                 }
             }
             li.appendChild(label);
+            LayerSwitcher.renderExtraLabel_(lyr, li);
         }
         return li;
     }

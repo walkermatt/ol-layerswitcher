@@ -17,7 +17,8 @@
   overflow-y: auto;
 }
 
-.layer-switcher button {
+.layer-switcher > button,
+.layer-switcher li > button {
   float: right;
   z-index: 1;
   width: 38px;
@@ -31,8 +32,10 @@
   border: none;
 }
 
-.layer-switcher button:focus,
-.layer-switcher button:hover {
+.layer-switcher > button:focus,
+.layer-switcher > button:hover,
+.layer-switcher li > button:focus,
+.layer-switcher li > button:hover {
   background-color: white;
 }
 
@@ -54,7 +57,7 @@
   display: block;
 }
 
-.layer-switcher.shown button {
+.layer-switcher.shown > button {
   display: none;
 }
 
@@ -67,8 +70,10 @@
   margin: 1px;
 }
 
-.layer-switcher.shown button:focus,
-.layer-switcher.shown button:hover {
+.layer-switcher.shown > button:focus,
+.layer-switcher.shown > button:hover,
+.layer-switcher.shown li > button:focus,
+.layer-switcher.shown li > button:hover {
   background-color: #fafafa;
 }
 
@@ -100,18 +105,30 @@
   margin-top: 0.3em;
 }
 
-.layer-switcher li input {
+.layer-switcher li > input {
   position: absolute;
   left: 1.2em;
   height: 1em;
   width: 1em;
   font-size: 1em;
 }
-.layer-switcher li label {
+.layer-switcher li > label {
   padding-left: 2.7em;
   padding-right: 1.2em;
   display: inline-block;
   margin-top: 1px;
+}
+
+.layer-switcher .layer-switcher-extra-label {
+  padding-left: 2.7em;
+  padding-right: 1.2em;
+}
+
+li.layer-switcher-base-group > .layer-switcher-extra-label,
+.layer-switcher.layer-switcher-group-select-style-none
+  li.group
+  > .layer-switcher-extra-label {
+  padding-left: 1.2em;
 }
 
 .layer-switcher label.disabled {
@@ -140,7 +157,7 @@ li.layer-switcher-base-group > label {
   padding-left: 1.2em;
 }
 
-.layer-switcher .group button {
+.layer-switcher .group > button {
   position: absolute;
   left: 0;
   display: inline-block;
@@ -157,7 +174,7 @@ li.layer-switcher-base-group > label {
   transition: transform 0.2s ease-in-out;
 }
 
-.layer-switcher .group.layer-switcher-close button {
+.layer-switcher .group.layer-switcher-close > button {
   transform: rotate(-90deg);
   -webkit-transform: rotate(-90deg);
 }
