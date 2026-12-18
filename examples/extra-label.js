@@ -21,7 +21,8 @@
     source: new ol.source.ImageArcGISRest({
       ratio: 1,
       params: { LAYERS: 'show:2' },
-      url: 'https://sampleserver6.arcgisonline.com/ArcGIS/rest/services/USA/MapServer'
+      url:
+        'https://sampleserver6.arcgisonline.com/ArcGIS/rest/services/USA/MapServer'
     })
   });
   // The opacity slider is shown below the layer title while the layer is
